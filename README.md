@@ -16,7 +16,7 @@ or
 #include <cairns/fixed_map.h>
 #include <cairns/fixed_stack.h>
 #include <cairns/fixed_string.h>
-#include <dfs.h>
+#include <cairns/dfs.h>
 ```
 
 ## Features
