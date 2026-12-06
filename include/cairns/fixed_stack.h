@@ -28,7 +28,7 @@ namespace cairns{
                 (*this)[i] = std::move(other[i]);
             }
         };
-        constexpr fixed_stack& operator=(const fixed_stack&, other) noexcept {
+        constexpr fixed_stack& operator=(const fixed_stack& other) noexcept {
             if (this != &other) {
                 current_size = other.current_size;
                 for (size_t i = 0; i < current_size; ++i) {
