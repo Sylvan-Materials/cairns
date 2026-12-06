@@ -18,7 +18,7 @@ namespace cairns{
         size_t current_size = 0;
 
         constexpr fixed_stack() = default;
-        constexpr fixed_stack(const fixed_stack&) noexcept : current_size(other.current_size) {
+        constexpr fixed_stack(const fixed_stack& other) noexcept : current_size(other.current_size) {
             for (size_t i = 0; i < current_size; ++i) {
                 (*this)[i] = other[i];
             }
@@ -28,7 +28,7 @@ namespace cairns{
                 (*this)[i] = std::move(other[i]);
             }
         };
-        constexpr fixed_stack& operator=(const fixed_stack&) noexcept {
+        constexpr fixed_stack& operator=(const fixed_stack&, other) noexcept {
             if (this != &other) {
                 current_size = other.current_size;
                 for (size_t i = 0; i < current_size; ++i) {
