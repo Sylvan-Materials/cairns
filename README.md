@@ -30,3 +30,7 @@ or
 
 graph printing by additional header:
 - graph_printer
+
+## Article
+
+[Thinking Inside the Compiler: Why Compile-Time C++ Needs a Different Computational Architecture](https://www.linkedin.com/pulse/thinking-inside-compiler-why-compile-time-c-needs-different-martin-35e1c/)
