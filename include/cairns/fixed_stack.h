@@ -37,7 +37,16 @@ namespace cairns{
             }
             return *this;
         };
-
+        constexpr fixed_stack& operator=(fixed_stack&& other) noexcept {
+            if (this != &other) {
+                current_size = other.current_size;
+                for (size_t i = 0; i < current_size; ++i) {
+                    (*this)[i] = std::move(other[i]);
+                }
+            }
+            return *this;
+        };
+        
         constexpr void push(T val) pre(current_size < Capacity) {
             if (current_size < Capacity) {
                 (*this)[current_size] = val;
