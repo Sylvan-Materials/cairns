@@ -50,6 +50,13 @@ struct bit_set {
         return test(idx);
     }
 
+    constexpr bit_set& operator|=(const bit_set& other) noexcept {
+        for (size_t i = 0; i < words.size(); ++i) {
+            words[i] |= other.words[i];
+        }
+        return *this;
+    }
+
     struct reference {
         bit_set& parent;
         size_t idx;
